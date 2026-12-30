@@ -337,11 +337,12 @@ export default function RuixenMoonChat({
               : "flex-1 min-h-0 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 dark:hover:scrollbar-thumb-gray-600",
           )}
           style={{
-            paddingBottom:
-              "max(2.75rem, calc(1.25rem + env(safe-area-inset-bottom, 0px)))",
+            paddingBottom: pageScroll
+              ? 0
+              : "max(2.75rem, calc(1.25rem + env(safe-area-inset-bottom, 0px)))",
           }}
         >
-          <div className="mb-9 mt-12 text-center">
+          <div className={cn("mb-9 text-center", !pageScroll && "mt-12")}>
             <h1 className="text-balance text-[clamp(2.25rem,9vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950">
               {headingContent}
             </h1>
@@ -490,8 +491,8 @@ export default function RuixenMoonChat({
     <div className="text-[0.9rem] sm:text-[0.9rem]">
     <div
       className={cn(
-        "relative w-full flex flex-col items-center justify-start pt-12 sm:pt-16",
-        pageScroll ? "min-h-0" : "h-screen overflow-hidden",
+        "relative w-full flex flex-col items-center justify-start",
+        pageScroll ? "min-h-0" : "h-screen overflow-hidden pt-12 sm:pt-16",
       )}
     >
       {/* Input Box Section with Title */}
