@@ -303,16 +303,16 @@ export default function RuixenMoonChat({
               setMessage(prompt);
               textareaRef.current?.focus();
             }}
-            className="flex w-full cursor-pointer items-center min-h-11 gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left transition-colors hover:bg-gray-50 active:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700/80 dark:active:bg-gray-700/80 sm:min-w-0 sm:flex-1 sm:gap-2 sm:px-2.5"
+            className="flex w-full cursor-pointer items-center min-h-11 gap-3 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-800 active:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700/80 dark:active:bg-gray-700/80 sm:min-w-0 sm:flex-1 sm:gap-2 sm:px-2.5"
           >
             <span className="shrink-0 text-base" aria-hidden>
               {MOBILE_QUICK_EMOJI[id]}
             </span>
-            <span className="flex-1 text-sm font-medium leading-snug text-gray-900 dark:text-white sm:truncate sm:text-sm">
+            <span className="flex-1 text-sm font-medium leading-snug text-gray-900 dark:text-slate-100 dark:text-white sm:truncate sm:text-sm">
               {tp(`assistant.mobile.quick.${id}.label` as "assistant.placeholder")}
             </span>
             <ChevronRight
-              className="h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500"
+              className="h-5 w-5 shrink-0 text-gray-400 dark:text-slate-400 dark:text-gray-500"
               aria-hidden
             />
           </button>
@@ -343,13 +343,13 @@ export default function RuixenMoonChat({
           }}
         >
           <div className={cn("mb-9 text-center", !pageScroll && "mt-12")}>
-            <h1 className="text-balance text-[clamp(2.25rem,9vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950">
+            <h1 className="text-balance text-[clamp(2.25rem,9vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950 dark:text-slate-100">
               {headingContent}
             </h1>
-            <p className="mt-5 text-pretty text-base leading-relaxed text-slate-600">{subtitle}</p>
+            <p className="mt-5 text-pretty text-base leading-relaxed text-slate-600 dark:text-slate-300">{subtitle}</p>
           </div>
 
-          <div className="relative flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-3 transition-colors focus-within:border-blue-400">
+          <div className="relative flex w-full flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 transition-colors focus-within:border-blue-400">
 
             <form onSubmit={handleSubmit} className="w-full">
               <input
@@ -361,11 +361,11 @@ export default function RuixenMoonChat({
                 aria-hidden
                 onChange={onImageFileChange}
               />
-              <div className="overflow-hidden rounded-xl bg-white">
+              <div className="overflow-hidden rounded-xl bg-white dark:bg-slate-900">
                 {(pendingImage || imageProcessing) && (
                   <div className="px-3 pt-3">
                     <div
-                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-600 dark:bg-gray-950 sm:h-24 sm:w-24"
+                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-gray-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm dark:border-gray-600 dark:bg-gray-950 sm:h-24 sm:w-24"
                       aria-label={pendingImage?.name || (language === "en" ? "Image" : "Изображение")}
                     >
                       {pendingImage ? (
@@ -395,7 +395,7 @@ export default function RuixenMoonChat({
                             setImageProcessing(false);
                             setAttachError(null);
                           }}
-                          className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200/80 bg-white text-gray-900 shadow-md ring-1 ring-black/5 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
+                          className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100 shadow-md ring-1 ring-black/5 transition-colors hover:bg-gray-50 dark:hover:bg-slate-800 dark:border-gray-600 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
                           aria-label={language === "en" ? "Remove image" : "Убрать изображение"}
                         >
                           <X className="h-3 w-3" strokeWidth={2.25} />
@@ -425,16 +425,16 @@ export default function RuixenMoonChat({
                   }
                   className={cn(
                     "w-full resize-none border-none outline-none",
-                    "bg-transparent text-gray-900 dark:text-white",
+                    "bg-transparent text-gray-900 dark:text-slate-100 dark:text-white",
                     "focus-visible:ring-0 focus-visible:ring-offset-0",
-                    "placeholder:text-gray-400 dark:placeholder:text-neutral-400",
+                    "placeholder:text-gray-400 dark:placeholder:text-slate-400 dark:placeholder:text-neutral-400",
                     "min-h-[80px] px-3 py-3 text-base leading-relaxed",
                     (pendingImage || imageProcessing) && "min-h-[72px] pt-2",
                   )}
                   style={{ overflow: "hidden" }}
                 />
                 {attachError ? (
-                  <p className="px-3 pb-1 text-xs text-red-600 dark:text-red-400">{attachError}</p>
+                  <p className="px-3 pb-1 text-xs text-red-600 dark:text-red-400 dark:text-red-400">{attachError}</p>
                 ) : null}
                 <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-0">
                   <button
@@ -453,7 +453,7 @@ export default function RuixenMoonChat({
                       "relative flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-lg p-2 shadow-md transition-opacity",
                       !imageProcessing && (message.trim() || pendingImage)
                         ? "bg-[#4169FF] text-white hover:bg-blue-700"
-                        : "cursor-not-allowed bg-gray-300 text-gray-500 dark:bg-gray-700 dark:text-gray-400"
+                        : "cursor-not-allowed bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-slate-400 dark:bg-gray-700 dark:text-gray-400"
                     )}
                     style={{ zIndex: 0 }}
                   >
@@ -500,14 +500,14 @@ export default function RuixenMoonChat({
         {/* AI Title */}
           <div className="mb-9 text-center">
             <div className="flex flex-col items-center">
-              <h1 className="text-balance text-[clamp(2.25rem,9vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950 sm:text-[clamp(3rem,4.2vw,3.5rem)]">
+              <h1 className="text-balance text-[clamp(2.25rem,9vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950 dark:text-slate-100 sm:text-[clamp(3rem,4.2vw,3.5rem)]">
                 {headingContent}
               </h1>
-              <p className="mt-5 text-pretty text-base leading-relaxed text-slate-600 sm:mt-6 sm:text-lg">
+              <p className="mt-5 text-pretty text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-6 sm:text-lg">
                 {subtitle ?? (
                   <>
                     {language === 'en' ? 'You have ' : 'У вас '}
-                    <span className="px-1.5 py-0.5 rounded text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-medium">
+                    <span className="px-1.5 py-0.5 rounded text-xs bg-blue-100 dark:bg-blue-900/40 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 dark:text-blue-300 font-medium">
                       {todayTasksCount} {getTaskWord(todayTasksCount)}
                     </span>
                     {language === 'en' ? ', ' : ', '}
@@ -521,7 +521,7 @@ export default function RuixenMoonChat({
           </div>
         </div>
         <form onSubmit={handleSubmit} className="mx-auto w-full">
-          <div className="relative w-full rounded-2xl border border-slate-200 bg-white transition-colors focus-within:border-blue-400">
+          <div className="relative w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 transition-colors focus-within:border-blue-400">
             <input
               ref={imageInputRef}
               type="file"
@@ -532,9 +532,9 @@ export default function RuixenMoonChat({
               onChange={onImageFileChange}
             />
             {(pendingImage || imageProcessing) && (
-              <div className="border-b border-gray-200/80 px-3 pt-3 dark:border-gray-700">
+              <div className="border-b border-gray-200/80 dark:border-slate-700 px-3 pt-3 dark:border-gray-700">
                 <div
-                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-600 dark:bg-gray-950 sm:h-24 sm:w-24"
+                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-gray-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm dark:border-gray-600 dark:bg-gray-950 sm:h-24 sm:w-24"
                   aria-label={pendingImage?.name || (language === "en" ? "Image" : "Изображение")}
                 >
                   {pendingImage ? (
@@ -564,7 +564,7 @@ export default function RuixenMoonChat({
                         setImageProcessing(false);
                         setAttachError(null);
                       }}
-                      className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200/80 bg-white text-gray-900 shadow-md ring-1 ring-black/5 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
+                      className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100 shadow-md ring-1 ring-black/5 transition-colors hover:bg-gray-50 dark:hover:bg-slate-800 dark:border-gray-600 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
                       aria-label={language === "en" ? "Remove image" : "Убрать изображение"}
                     >
                       <X className="h-3 w-3" strokeWidth={2.25} />
@@ -596,16 +596,16 @@ export default function RuixenMoonChat({
               }
               className={cn(
                 "w-full resize-none border-none outline-none",
-                "bg-transparent text-gray-900 dark:text-white",
+                "bg-transparent text-gray-900 dark:text-slate-100 dark:text-white",
                 "focus-visible:ring-0 focus-visible:ring-offset-0",
-                "placeholder:text-gray-400 dark:placeholder:text-neutral-400",
+                "placeholder:text-gray-400 dark:placeholder:text-slate-400 dark:placeholder:text-neutral-400",
                 "min-h-[88px] px-4 py-4 text-base leading-relaxed",
                 (pendingImage || imageProcessing) && "min-h-[72px] pt-2"
               )}
               style={{ overflow: "hidden" }}
             />
             {attachError ? (
-              <p className="px-3 pb-1 text-xs text-red-600 dark:text-red-400">{attachError}</p>
+              <p className="px-3 pb-1 text-xs text-red-600 dark:text-red-400 dark:text-red-400">{attachError}</p>
             ) : null}
 
             {/* Footer Buttons */}
@@ -638,7 +638,7 @@ export default function RuixenMoonChat({
                     "relative flex h-9 w-9 items-center justify-center gap-1.5 overflow-hidden rounded-lg p-2 transition-opacity shadow-md",
                     !imageProcessing && (message.trim() || pendingImage)
                       ? "bg-[#4169FF] text-white hover:bg-blue-700"
-                      : "bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                      : "bg-gray-300 dark:bg-slate-700 dark:bg-gray-700 text-gray-500 dark:text-slate-400 dark:text-gray-400 cursor-not-allowed"
                   )}
                   style={{ zIndex: 0 }}
                 >
