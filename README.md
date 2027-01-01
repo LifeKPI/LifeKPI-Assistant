@@ -2,7 +2,7 @@
 
 ИИ-ассистент для вопросов, планирования и работы с идеями. Работает с собственным API-ключом OpenRouter; регистрация в LifeKPI не нужна.
 
-[Открыть ассистента →](https://lifekpi.github.io/LifeKPI-Assistant/)
+[Открыть ассистента →](https://lifekpi.github.io/Assistant/)
 
 ## Как начать
 

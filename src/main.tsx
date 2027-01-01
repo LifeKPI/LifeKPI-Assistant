@@ -28,11 +28,11 @@ function App() {
           <button type="button" onClick={() => setMenuOpen(open => !open)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 text-slate-600 shadow-sm transition-colors hover:bg-slate-200 hover:text-slate-700" aria-haspopup="menu" aria-expanded={menuOpen} aria-label={ru ? 'Ещё' : 'More options'}><Menu className="h-4 w-4" /></button>
           {menuOpen && <><div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} /><div role="menu" className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
             <button type="button" role="menuitem" onClick={() => { setLanguage(ru ? 'en' : 'ru'); setMenuOpen(false) }} className={item}><Languages className="h-4 w-4 text-slate-400" />{ru ? 'Сменить язык' : 'Switch language'}</button>
-            <a role="menuitem" href="https://lifekpi.github.io/LifeKPI-Calendar/" className={item}><CalendarDays className="h-4 w-4 text-slate-400" />{ru ? 'Календарь' : 'Calendar'}</a>
-            <a role="menuitem" href="https://lifekpi.github.io/LifeKPI-Habits/" className={item}><CheckSquare className="h-4 w-4 text-slate-400" />{ru ? 'Привычки' : 'Habits'}</a>
-            <a role="menuitem" href="https://lifekpi.github.io/LifeKPI-Notes/" className={item}><Notebook className="h-4 w-4 text-slate-400" />{ru ? 'Заметки' : 'Notes'}</a>
-            <a role="menuitem" href="https://lifekpi.github.io/LifeKPI-Mood/" className={item}><Smile className="h-4 w-4 text-slate-400" />{ru ? 'Настроение' : 'Mood'}</a>
-            <a role="menuitem" href="https://lifekpi.github.io/LifeKPI-Pomodoro-Timer/" className={item}><Timer className="h-4 w-4 text-slate-400" />{ru ? 'Помодоро' : 'Pomodoro'}</a>
+            <a role="menuitem" href="https://lifekpi.github.io/Calendar/" className={item}><CalendarDays className="h-4 w-4 text-slate-400" />{ru ? 'Календарь' : 'Calendar'}</a>
+            <a role="menuitem" href="https://lifekpi.github.io/Habits/" className={item}><CheckSquare className="h-4 w-4 text-slate-400" />{ru ? 'Привычки' : 'Habits'}</a>
+            <a role="menuitem" href="https://lifekpi.github.io/Notes/" className={item}><Notebook className="h-4 w-4 text-slate-400" />{ru ? 'Заметки' : 'Notes'}</a>
+            <a role="menuitem" href="https://lifekpi.github.io/Mood/" className={item}><Smile className="h-4 w-4 text-slate-400" />{ru ? 'Настроение' : 'Mood'}</a>
+            <a role="menuitem" href="https://lifekpi.github.io/Pomodoro-Timer/" className={item}><Timer className="h-4 w-4 text-slate-400" />{ru ? 'Помодоро' : 'Pomodoro'}</a>
           </div></>}
         </div>
       </header>
