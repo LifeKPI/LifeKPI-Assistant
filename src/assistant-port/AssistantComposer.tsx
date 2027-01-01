@@ -279,7 +279,7 @@ export default function RuixenMoonChat({
 
   const tp = (key: string) => labels[key] || "";
   const heading = title ?? tp("assistant.mobile.heroLine2");
-  const accent = language === "en" ? "today?" : "сегодня?";
+  const accent = heading.includes("LifeKPI") ? "lifekpi" : language === "en" ? "today?" : "сегодня?";
   const accentIndex = heading.toLocaleLowerCase().lastIndexOf(accent);
   const headingContent = accentIndex < 0 ? heading : <>
     {heading.slice(0, accentIndex)}<span className="text-[#4169FF]">{heading.slice(accentIndex, accentIndex + accent.length)}</span>{heading.slice(accentIndex + accent.length)}
