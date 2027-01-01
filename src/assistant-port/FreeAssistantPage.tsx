@@ -149,7 +149,7 @@ export default function FreeAssistantPage() {
         {messages.length === 0 ? (
           <div className="my-auto w-full">
             <button type="button" onClick={openSettings} className="absolute right-4 top-3 z-10 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 sm:right-6 lg:right-12"><Settings2 size={18} />{en ? "AI settings" : "Настройки ИИ"}</button>
-            <AssistantComposer pageScroll showQuickActions={false} title={en ? "AI Assistant - LifeKPI" : "ИИ-ассистент - LifeKPI"} subtitle={en ? "Your personal productivity assistant" : "Ваш помощник для продуктивной жизни"} placeholder={en ? "Describe it in your own words…" : "Опиши своими словами…"} onSendMessage={addMessage} onOpenChatHistory={() => setShowHistory(true)} />
+            <AssistantComposer pageScroll showQuickActions={false} title={en ? "What shall we do today?" : "Что сделаем сегодня?"} subtitle={en ? "Your personal productivity assistant" : "Ваш помощник для продуктивной жизни"} placeholder={en ? "Describe it in your own words…" : "Опиши своими словами…"} onSendMessage={addMessage} onOpenChatHistory={() => setShowHistory(true)} />
             <p className="mx-auto mt-4 text-center text-sm text-slate-500" role="status">{note}</p>
           </div>
         ) : (
